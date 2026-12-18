@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useRef, useState } from "react"
-import { Download, Printer, RefreshCw, Plus, AlertCircle, CheckCircle2, Loader2 } from "lucide-react"
+import { Download, RefreshCw, Plus, AlertCircle, CheckCircle2, Loader2 } from "lucide-react"
 import { ToothChart } from "@/components/dental/tooth-chart"
 import { CARD_HEIGHT, CARD_WIDTH, WARRANTY_BADGE_MAP, WarrantyCardContent, WarrantyCardPreview } from "@/components/warranty/warranty-card"
 import { createCard, updateCardColor, updateCardWarranty, validateForm } from "@/lib/store"
@@ -91,10 +91,6 @@ export default function CreatePage() {
     } finally {
       setIsDownloading(false)
     }
-  }
-
-  const handlePrint = () => {
-    window.print()
   }
 
   const cardData = savedCard
@@ -375,14 +371,6 @@ export default function CreatePage() {
                     <Download className="size-4" />
                   )}
                   Download PNG
-                </button>
-
-                <button
-                  onClick={handlePrint}
-                  className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white text-slate-700 px-5 py-2.5 text-sm font-semibold hover:bg-slate-50 transition-colors"
-                >
-                  <Printer className="size-4" />
-                  Print Card
                 </button>
 
                 <button
